@@ -1,6 +1,6 @@
 # ARS SEO Audit
 
-![ARS SEO Audit — ARS Codes](assets/banner.svg)
+![ARS SEO Audit — ARS Codes](assets/ars-banner-v2.svg)
 
 A free command-line SEO audit from [ARS Codes](https://arscodes.store). Point it at a site and it samples real pages from the sitemap, scores what it finds out of 100, and hands you the three fixes worth doing first — with code you can paste where code is the answer.
 
