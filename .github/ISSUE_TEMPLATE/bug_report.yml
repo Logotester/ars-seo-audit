@@ -1,0 +1,29 @@
+name: Bug report
+description: A check reported something wrong, or the tool crashed
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What the tool said, and what the site actually does.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: ars-seo-audit example.com --max-pages 10
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The relevant lines, or --json if you can share it. Remove anything private first.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      placeholder: ars-seo-audit 0.1.0, Python 3.12, macOS

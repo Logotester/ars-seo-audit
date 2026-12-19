@@ -1,0 +1,56 @@
+name: "ARS SEO Audit"
+description: >-
+  Audit a website's technical SEO on every push: a score out of 100, the
+  top three fixes with paste-ready snippets, and a build that can fail
+  when a deploy breaks your titles, canonicals, sitemap or internal links.
+author: "ARS Codes"
+branding:
+  icon: "search"
+  color: "orange"
+
+inputs:
+  site:
+    description: "Site to audit, for example https://example.com"
+    required: true
+  fail-on:
+    description: "Fail the job on this severity or worse: fail, warn, or never"
+    required: false
+    default: "fail"
+  max-pages:
+    description: "Pages to sample from the sitemap, homepage included (1-50)"
+    required: false
+    default: "10"
+  max-links:
+    description: "Internal links to check for breakage (0-50)"
+    required: false
+    default: "20"
+  html-report:
+    description: "Optional path for the single-file HTML report"
+    required: false
+    default: ""
+  badge:
+    description: "Optional path for the SVG score badge"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run the ARS SEO audit
+      shell: bash
+      env:
+        ARS_SITE: ${{ inputs.site }}
+        ARS_FAIL_ON: ${{ inputs.fail-on }}
+        ARS_MAX_PAGES: ${{ inputs.max-pages }}
+        ARS_MAX_LINKS: ${{ inputs.max-links }}
+        ARS_HTML: ${{ inputs.html-report }}
+        ARS_BADGE: ${{ inputs.badge }}
+      run: |
+        args=("$ARS_SITE" --fail-on "$ARS_FAIL_ON" --max-pages "$ARS_MAX_PAGES" --max-links "$ARS_MAX_LINKS")
+        if [ -n "$ARS_HTML" ]; then args+=(--html "$ARS_HTML"); fi
+        if [ -n "$ARS_BADGE" ]; then args+=(--badge "$ARS_BADGE"); fi
+        python "$GITHUB_ACTION_PATH/ars_seo_audit.py" "${args[@]}"

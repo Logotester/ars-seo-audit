@@ -1,0 +1,21 @@
+name: Check request
+description: Suggest a technical SEO check worth adding
+labels: [enhancement]
+body:
+  - type: textarea
+    id: check
+    attributes:
+      label: What should it check?
+      description: The problem on a real site, and how a developer would spot it by hand.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What would the fix say?
+      description: Every finding in this tool carries a plain fix, and a snippet where one makes sense.
+  - type: textarea
+    id: cost
+    attributes:
+      label: What would it cost the audited site?
+      description: Extra requests, larger responses, JavaScript rendering? The audit stays bounded and polite.
