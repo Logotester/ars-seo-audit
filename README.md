@@ -1,5 +1,7 @@
 # ARS SEO Audit
 
+![ARS SEO Audit — ARS Codes](assets/banner.svg)
+
 A free command-line SEO audit from [ARS Codes](https://arscodes.store). Point it at a site and it samples real pages from the sitemap, scores what it finds out of 100, and hands you the three fixes worth doing first — with code you can paste where code is the answer.
 
 It's one Python module with no dependencies. It reports exactly how many pages and links it checked, it never dresses a sample up as a full crawl, and a check that couldn't run is marked skipped rather than counted for or against you.
